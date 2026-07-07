@@ -1,0 +1,12 @@
+venv/
+__pycache__/
+*.pyc
+.git/
+.gitignore
+*.db
+*.db-journal
+*.db-wal
+*.db-shm
+user_config.json
+.streamlit/secrets.toml
+.DS_Store

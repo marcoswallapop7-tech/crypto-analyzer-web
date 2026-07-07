@@ -1,0 +1,16 @@
+services:
+  crypto-analyzer:
+    build: .
+    container_name: crypto-analyzer
+    ports:
+      - "8501:8501"
+    volumes:
+      # Persiste la base de datos SQLite y la configuracion de usuario
+      # aunque se reconstruya o actualice el contenedor.
+      - crypto_analyzer_storage:/app/storage
+    restart: unless-stopped
+    environment:
+      - CRYPTO_ANALYZER_DATA_DIR=/app/storage
+
+volumes:
+  crypto_analyzer_storage:
