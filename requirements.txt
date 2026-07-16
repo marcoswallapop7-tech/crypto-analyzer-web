@@ -1,0 +1,12 @@
+# Version fijadas para builds reproducibles (ver docs/AUDIT.md).
+# Actualizar deliberadamente, no de forma automatica: al subir una
+# version, correr `pytest tests/ -v` antes de hacer commit.
+streamlit==1.59.0
+pandas==3.0.2
+numpy==2.4.4
+ccxt==4.5.64
+ta==0.11.0
+plotly==6.8.0
+fpdf2==2.8.7
+openpyxl==3.1.5
+feedparser==6.0.12

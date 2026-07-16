@@ -1,0 +1,42 @@
+name: CI
+
+on:
+  push:
+    branches: ["main", "master"]
+  pull_request:
+    branches: ["main", "master"]
+
+jobs:
+  test:
+    name: Lint + Tests (Python ${{ matrix.python-version }})
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        python-version: ["3.11", "3.12"]
+
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Set up Python ${{ matrix.python-version }}
+        uses: actions/setup-python@v5
+        with:
+          python-version: ${{ matrix.python-version }}
+          cache: "pip"
+
+      - name: Install dependencies
+        run: pip install -r requirements-dev.txt
+
+      - name: Lint (pyflakes)
+        run: python -m pyflakes .
+
+      - name: Compile check (todos los .py)
+        run: |
+          find . -name "*.py" -not -path "./.venv/*" -print0 | xargs -0 -n1 python -m py_compile
+
+      - name: Run tests
+        run: pytest tests/ -v --cov=. --cov-report=term-missing
+
+      - name: Build Docker image (solo verifica que el Dockerfile es valido)
+        run: docker build -t crypto-analyzer-ci-check .

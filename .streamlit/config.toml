@@ -1,0 +1,21 @@
+# Configuracion de Streamlit para despliegue en servidor.
+# En local (streamlit run app.py) estos valores tambien aplican y son
+# seguros de usar.
+
+[server]
+headless = true
+enableXsrfProtection = true
+maxUploadSize = 5
+
+[browser]
+gatherUsageStats = false
+
+[theme]
+# Tema base de Streamlit (afecta a algunos componentes nativos como
+# selects/inputs). El resto del look & feel lo controla ui/theme.py.
+base = "dark"
+primaryColor = "#3FA47F"
+backgroundColor = "#0B1712"
+secondaryBackgroundColor = "#101F19"
+textColor = "#EDF3EE"
+font = "sans serif"

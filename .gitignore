@@ -1,0 +1,30 @@
+# Entorno virtual
+venv/
+env/
+.venv/
+
+# Python
+__pycache__/
+*.pyc
+*.pyo
+*.egg-info/
+.pytest_cache/
+
+# Datos locales / generados en runtime (nunca deben subirse a git)
+crypto_analyzer.db
+crypto_analyzer.db-journal
+crypto_analyzer.db-wal
+crypto_analyzer.db-shm
+user_config.json
+
+# Secretos (si en el futuro se usan API keys reales de noticias/exchanges)
+.streamlit/secrets.toml
+.env
+
+# Sistema
+.DS_Store
+Thumbs.db
+
+# Editor
+.vscode/
+.idea/
