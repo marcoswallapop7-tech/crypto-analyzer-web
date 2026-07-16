@@ -130,7 +130,7 @@ with tabs[2]:
 
 if level != "principiante":
     with tabs[3]:
-        render_rankings(colors, selections.get("exchange_id", "binance"))
+        render_rankings(colors, selections.get("exchange_id", "kraken"))
     with tabs[4]:
         render_news(colors)
     with tabs[5]:

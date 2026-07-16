@@ -13,7 +13,7 @@ import pandas as pd
 from data.fetcher import fetch_tickers_safe, AVAILABLE_SYMBOLS
 
 
-def build_rankings(symbols: list[str] | None = None, exchange_id: str = "binance") -> tuple:
+def build_rankings(symbols: list[str] | None = None, exchange_id: str = "kraken") -> tuple:
     """
     Devuelve (DataFrame de ranking, error o None). Columnas:
     symbol, price, change_24h_pct, volume_24h_quote.

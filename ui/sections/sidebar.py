@@ -48,7 +48,7 @@ def render_sidebar(cfg: AppConfig) -> dict:
             exchange_label = st.selectbox("Exchange", list(SUPPORTED_EXCHANGES.keys()), index=0)
             selections["exchange_id"] = SUPPORTED_EXCHANGES[exchange_label]
         else:
-            selections["exchange_id"] = "binance"
+            selections["exchange_id"] = "kraken"
 
         symbol = st.selectbox(
             "Criptomoneda", AVAILABLE_SYMBOLS,

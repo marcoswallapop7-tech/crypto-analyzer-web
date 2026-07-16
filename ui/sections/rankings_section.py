@@ -12,7 +12,7 @@ from data.rankings import build_rankings, rank_by_change, rank_by_volume, build_
 from ui.charts import build_heatmap_chart
 
 
-def render_rankings(colors: dict, exchange_id: str = "binance"):
+def render_rankings(colors: dict, exchange_id: str = "kraken"):
     st.header("🏆 Rankings y heatmap del mercado")
     st.caption(
         "Variacion y volumen en las ultimas 24h, segun datos publicos del exchange. "
