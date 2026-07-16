@@ -54,7 +54,7 @@ def get_exchange():
     if _exchange_instance is None:
         with _exchange_lock:
             if _exchange_instance is None:  # doble check tras adquirir el lock
-                _exchange_instance = ccxt.binance({"enableRateLimit": True})
+              _exchange_instance = ccxt.kraken({"enableRateLimit": True})
     return _exchange_instance
 
 
